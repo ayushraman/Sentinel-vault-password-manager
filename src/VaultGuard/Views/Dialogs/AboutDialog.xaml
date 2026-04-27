@@ -1,0 +1,60 @@
+﻿<Window x:Class="SentinelVault.Views.Dialogs.AboutDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="About SentinelVault"
+        Width="380" Height="300"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        Background="#F1F5F9">
+
+    <Grid Margin="24">
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+            <!-- Logo / Icon -->
+            <TextBlock Text="&#128274;"
+                       FontSize="48"
+                       HorizontalAlignment="Center"
+                       Margin="0,0,0,12" />
+
+            <TextBlock Text="SentinelVault"
+                       FontSize="24" FontWeight="Bold"
+                       Foreground="#1E293B"
+                       HorizontalAlignment="Center" />
+
+            <TextBlock Text="v1.0.0"
+                       FontSize="14"
+                       Foreground="#64748B"
+                       HorizontalAlignment="Center"
+                       Margin="0,4,0,12" />
+
+            <TextBlock Text="Offline Password Manager"
+                       FontSize="13"
+                       Foreground="#475569"
+                       HorizontalAlignment="Center"
+                       Margin="0,0,0,4" />
+
+            <TextBlock FontSize="12"
+                       Foreground="#64748B"
+                       HorizontalAlignment="Center"
+                       TextAlignment="Center"
+                       TextWrapping="Wrap"
+                       Margin="0,0,0,16">
+                <!-- <Run Text="AES-256-GCM encryption, .NET8, WPF" /><LineBreak/>
+                <Run Text="PBKDF2-SHA512 key derivation (600k iterations)" /><LineBreak/> -->
+                <Run Text="All data stored locally — never leaves your machine" />
+            </TextBlock>
+
+            <TextBlock Text="Developed by Ayush Raman"
+                       FontSize="11"
+                       Foreground="#94A3B8"
+                       HorizontalAlignment="Center"
+                       Margin="0,0,0,16" />
+
+            <Button Content="Close"
+                    Style="{StaticResource PrimaryButton}"
+                    Padding="24,8"
+                    HorizontalAlignment="Center"
+                    Click="Close_Click" />
+        </StackPanel>
+    </Grid>
+</Window>

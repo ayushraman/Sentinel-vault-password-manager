@@ -1,0 +1,93 @@
+﻿<UserControl x:Class="SentinelVault.Views.SetupView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:conv="clr-namespace:SentinelVault.Converters">
+
+    <UserControl.Resources>
+        <conv:BoolToVisibilityConverter x:Key="BoolToVis" />
+    </UserControl.Resources>
+
+    <Grid Background="{StaticResource BackgroundBrush}">
+        <Border Style="{StaticResource CardBorder}"
+                Width="420"
+                VerticalAlignment="Center"
+                HorizontalAlignment="Center"
+                Padding="32">
+            <StackPanel>
+                <!-- Lock icon -->
+                <TextBlock Text="&#128274;"
+                           FontSize="48"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,8" />
+
+                <TextBlock Text="Create Your Vault"
+                           FontSize="24"
+                           FontWeight="Bold"
+                           Foreground="{StaticResource TextPrimaryBrush}"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,4" />
+
+                <TextBlock Text="Set a strong master password to protect your data."
+                           Foreground="{StaticResource TextSecondaryBrush}"
+                           FontSize="13"
+                           HorizontalAlignment="Center"
+                           TextWrapping="Wrap"
+                           TextAlignment="Center"
+                           Margin="0,0,0,24" />
+
+                <!-- Master Password -->
+                <TextBlock Text="Master Password"
+                           FontSize="13"
+                           FontWeight="SemiBold"
+                           Margin="0,0,0,6" />
+                <PasswordBox x:Name="PasswordBox"
+                             Style="{StaticResource FormPasswordBox}"
+                             MaxLength="128"
+                             PasswordChanged="PasswordBox_PasswordChanged"
+                             Margin="0,0,0,16" />
+
+                <!-- Confirm Password -->
+                <TextBlock Text="Confirm Password"
+                           FontSize="13"
+                           FontWeight="SemiBold"
+                           Margin="0,0,0,6" />
+                <PasswordBox x:Name="ConfirmPasswordBox"
+                             Style="{StaticResource FormPasswordBox}"
+                             MaxLength="128"
+                             PasswordChanged="ConfirmPasswordBox_PasswordChanged"
+                             Margin="0,0,0,8" />
+
+                <!-- Password requirements -->
+                <TextBlock Text="• Minimum 12 characters&#x0a;• Uppercase, lowercase, number, special character"
+                           Foreground="{StaticResource TextMutedBrush}"
+                           FontSize="11"
+                           Margin="0,0,0,16" />
+
+                <!-- Error message -->
+                <TextBlock Text="{Binding ErrorMessage}"
+                           Foreground="{StaticResource DangerBrush}"
+                           FontSize="12"
+                           TextWrapping="Wrap"
+                           Visibility="{Binding ErrorMessage, Converter={StaticResource BoolToVis}}"
+                           Margin="0,0,0,12" />
+
+                <!-- Create button -->
+                <Button Content="Create Vault"
+                        Style="{StaticResource PrimaryButton}"
+                        Command="{Binding CreateVaultCommand}"
+                        IsDefault="True"
+                        HorizontalAlignment="Stretch"
+                        Height="40"
+                        FontSize="14" />
+
+                <!-- Busy indicator -->
+                <TextBlock Text="Creating vault... This may take a moment."
+                           Foreground="{StaticResource TextMutedBrush}"
+                           FontSize="11"
+                           HorizontalAlignment="Center"
+                           Margin="0,8,0,0"
+                           Visibility="{Binding IsBusy, Converter={StaticResource BoolToVis}}" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

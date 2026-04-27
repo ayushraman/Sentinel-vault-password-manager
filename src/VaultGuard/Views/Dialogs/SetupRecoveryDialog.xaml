@@ -1,0 +1,187 @@
+<Window x:Class="SentinelVault.Views.Dialogs.SetupRecoveryDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Set Up Recovery Options"
+        Width="520" Height="640"
+        MinHeight="600"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        Background="#F1F5F9">
+
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,16">
+            <TextBlock Text="&#128272; Set Up Recovery Options"
+                       FontSize="20" FontWeight="Bold"
+                       Foreground="#1E293B" />
+            <TextBlock Text="Choose one or both recovery methods. These let you regain access to your vault if you forget your master password."
+                       Foreground="#64748B" FontSize="12" TextWrapping="Wrap"
+                       Margin="0,4,0,0" />
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+
+                <!-- Existing recovery notice -->
+                <Border x:Name="ExistingSetupBanner"
+                        Background="#ECFDF5" BorderBrush="#A7F3D0"
+                        BorderThickness="1" CornerRadius="4"
+                        Padding="12,8" Margin="0,0,0,12"
+                        Visibility="Collapsed">
+                    <TextBlock x:Name="ExistingSetupText"
+                               Foreground="#065F46" FontSize="12"
+                               TextWrapping="Wrap" />
+                </Border>
+
+                <!-- Recovery Key -->
+                <Border Background="White" CornerRadius="8"
+                        BorderBrush="#E2E8F0" BorderThickness="1"
+                        Padding="16" Margin="0,0,0,16">
+                    <StackPanel>
+                        <DockPanel Margin="0,0,0,10">
+                            <CheckBox x:Name="EnableRecoveryKeyCheck"
+                                      DockPanel.Dock="Left"
+                                      IsChecked="True"
+                                      VerticalAlignment="Center"
+                                      Margin="0,0,10,0" />
+                            <StackPanel>
+                                <TextBlock Text="Recovery Key (Recommended)"
+                                           FontWeight="SemiBold" FontSize="14"
+                                           Foreground="#1E293B" />
+                                <TextBlock Text="A random 256-bit key you write down and store safely."
+                                           Foreground="#64748B" FontSize="12" />
+                            </StackPanel>
+                        </DockPanel>
+
+                        <!-- Generated key display -->
+                        <Border Background="#F8FAFC" BorderBrush="#E2E8F0"
+                                BorderThickness="1" CornerRadius="4"
+                                Padding="12,8" Margin="0,0,0,10">
+                            <TextBlock x:Name="RecoveryKeyText"
+                                       Text="Click 'Generate Key' to create your recovery key"
+                                       FontFamily="Consolas" FontSize="13"
+                                       Foreground="#475569"
+                                       TextWrapping="Wrap" />
+                        </Border>
+
+                        <DockPanel Margin="0,0,0,10">
+                            <Button DockPanel.Dock="Left"
+                                    x:Name="GenerateKeyBtn"
+                                    Content="&#9881; Generate Key"
+                                    Style="{StaticResource SecondaryButton}"
+                                    Padding="12,6" Margin="0,0,8,0"
+                                    Click="GenerateRecoveryKey_Click" />
+                            <Button x:Name="CopyKeyBtn"
+                                    Content="&#128203; Copy"
+                                    Style="{StaticResource SecondaryButton}"
+                                    Padding="12,6"
+                                    Click="CopyRecoveryKey_Click" />
+                        </DockPanel>
+
+                        <Border Background="#FEF3C7" BorderBrush="#FDE68A"
+                                BorderThickness="1" CornerRadius="4"
+                                Padding="10,8" Margin="0,0,0,10">
+                            <TextBlock Foreground="#92400E" FontSize="12" TextWrapping="Wrap">
+                                <Run FontWeight="SemiBold" Text="&#9888; Important: " />
+                                <Run Text="Write this key down or save it to a separate device. It cannot be retrieved later. Treat it like a password." />
+                            </TextBlock>
+                        </Border>
+
+                        <CheckBox x:Name="KeyWrittenCheck"
+                                  Content="I have written down / copied my recovery key to a safe place"
+                                  FontSize="12" IsEnabled="False" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Security Questions -->
+                <Border Background="White" CornerRadius="8"
+                        BorderBrush="#E2E8F0" BorderThickness="1"
+                        Padding="16" Margin="0,0,0,8">
+                    <StackPanel>
+                        <DockPanel Margin="0,0,0,10">
+                            <CheckBox x:Name="EnableQuestionsCheck"
+                                      DockPanel.Dock="Left"
+                                      IsChecked="False"
+                                      VerticalAlignment="Center"
+                                      Margin="0,0,10,0" />
+                            <StackPanel>
+                                <TextBlock Text="Security Questions"
+                                           FontWeight="SemiBold" FontSize="14"
+                                           Foreground="#1E293B" />
+                                <TextBlock Text="3 questions whose answers unlock the vault."
+                                           Foreground="#64748B" FontSize="12" />
+                            </StackPanel>
+                        </DockPanel>
+
+                        <Border Background="#FEF2F2" BorderBrush="#FECACA"
+                                BorderThickness="1" CornerRadius="4"
+                                Padding="10,8" Margin="0,0,0,12">
+                            <TextBlock Foreground="#991B1B" FontSize="12" TextWrapping="Wrap">
+                                <Run FontWeight="SemiBold" Text="&#9888; Note: " />
+                                <Run Text="Security questions are weaker than a recovery key. Answers are case-insensitive and stripped of extra spaces." />
+                            </TextBlock>
+                        </Border>
+
+                        <!-- Question 1 -->
+                        <TextBlock Text="Question 1" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,4" />
+                        <ComboBox x:Name="Question1Box" Margin="0,0,0,4" Padding="8,6" FontSize="12" />
+                        <TextBox x:Name="Answer1Box" Style="{StaticResource FormTextBox}"
+                                 Tag="Your answer" Margin="0,0,0,12" />
+
+                        <!-- Question 2 -->
+                        <TextBlock Text="Question 2" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,4" />
+                        <ComboBox x:Name="Question2Box" Margin="0,0,0,4" Padding="8,6" FontSize="12" />
+                        <TextBox x:Name="Answer2Box" Style="{StaticResource FormTextBox}"
+                                 Tag="Your answer" Margin="0,0,0,12" />
+
+                        <!-- Question 3 -->
+                        <TextBlock Text="Question 3" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,4" />
+                        <ComboBox x:Name="Question3Box" Margin="0,0,0,4" Padding="8,6" FontSize="12" />
+                        <TextBox x:Name="Answer3Box" Style="{StaticResource FormTextBox}"
+                                 Tag="Your answer" Margin="0,0,0,4" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Error -->
+                <TextBlock x:Name="ErrorText" Foreground="#DC2626"
+                           FontSize="12" TextWrapping="Wrap"
+                           Visibility="Collapsed" Margin="0,8,0,0" />
+
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Buttons -->
+        <StackPanel Grid.Row="2" Margin="0,16,0,0">
+            <TextBlock x:Name="SavingText"
+                       Text="Saving recovery settings, please wait..."
+                       Foreground="#64748B" FontSize="12"
+                       HorizontalAlignment="Center"
+                       Visibility="Collapsed" Margin="0,0,0,8" />
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button x:Name="RemoveBtn"
+                        Content="Remove Recovery"
+                        Style="{StaticResource DangerButton}"
+                        Padding="16,8" Margin="0,0,8,0"
+                        Click="Remove_Click"
+                        Visibility="Collapsed" />
+                <Button x:Name="CancelBtn"
+                        Content="Cancel"
+                        Style="{StaticResource SecondaryButton}"
+                        Padding="20,8" Margin="0,0,8,0"
+                        Click="Cancel_Click" />
+                <Button x:Name="SaveBtn"
+                        Content="Save Recovery Settings"
+                        Style="{StaticResource PrimaryButton}"
+                        Padding="20,8"
+                        Click="Save_Click" />
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Window>

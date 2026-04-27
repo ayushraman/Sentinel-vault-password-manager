@@ -1,0 +1,63 @@
+﻿<Window x:Class="SentinelVault.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:SentinelVault.ViewModels"
+        xmlns:views="clr-namespace:SentinelVault.Views"
+        Title="{Binding Title}"
+        Width="1050" Height="650"
+        MinWidth="800" MinHeight="500"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource BackgroundBrush}"
+        Icon="{x:Null}"
+        StateChanged="Window_StateChanged"
+        PreviewMouseMove="Window_PreviewMouseMove"
+        PreviewKeyDown="Window_PreviewKeyDown">
+
+    <Window.InputBindings>
+        <KeyBinding Gesture="Ctrl+N" Command="{Binding NewEntryShortcutCommand}" />
+        <KeyBinding Gesture="Ctrl+L" Command="{Binding LockShortcutCommand}" />
+        <KeyBinding Gesture="Ctrl+F" Command="{Binding FocusSearchShortcutCommand}" />
+    </Window.InputBindings>
+
+    <Window.Resources>
+        <!-- Map ViewModels to Views -->
+        <DataTemplate DataType="{x:Type vm:SetupViewModel}">
+            <views:SetupView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:UnlockViewModel}">
+            <views:UnlockView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:VaultViewModel}">
+            <views:VaultView />
+        </DataTemplate>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Main content area — switches based on CurrentView type -->
+        <ContentControl Grid.Row="0" Content="{Binding CurrentView}" />
+
+        <!-- Status bar -->
+        <Border Grid.Row="1"
+                Background="{StaticResource SurfaceBrush}"
+                BorderBrush="{StaticResource BorderBrush}"
+                BorderThickness="0,1,0,0"
+                Padding="12,4">
+            <Grid>
+                <TextBlock Text="{Binding StatusMessage}"
+                           Foreground="{StaticResource TextSecondaryBrush}"
+                           FontSize="12"
+                           VerticalAlignment="Center" />
+                <TextBlock Text="{Binding CurrentTime}"
+                           HorizontalAlignment="Right"
+                           Foreground="{StaticResource TextSecondaryBrush}"
+                           FontSize="12"
+                           VerticalAlignment="Center" />
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

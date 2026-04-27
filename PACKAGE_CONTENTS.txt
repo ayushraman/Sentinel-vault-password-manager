@@ -1,0 +1,10 @@
+Package prepared for GitHub upload.
+
+Included:
+- Solution and docs at root.
+- Source under src/VaultGuard (excluding bin/ and obj/).
+- Release artifacts under Release/.
+
+Excluded intentionally:
+- vault.dat (local vault data, sensitive/runtime-generated).
+- build outputs from source tree (bin/obj).

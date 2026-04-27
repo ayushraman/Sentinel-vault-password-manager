@@ -1,0 +1,113 @@
+<Window x:Class="SentinelVault.Views.Dialogs.RecoverVaultDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Recover Vault Access"
+        Width="480" Height="580"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        Background="#F1F5F9">
+
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,16">
+            <TextBlock Text="&#128272; Recover Vault Access"
+                       FontSize="20" FontWeight="Bold" Foreground="#1E293B" />
+            <TextBlock Text="Use your recovery credentials to set a new master password."
+                       Foreground="#64748B" FontSize="12" Margin="0,4,0,0" />
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+
+                <!-- Method selector -->
+                <StackPanel x:Name="MethodSelectorStack">
+                <TextBlock Text="Recovery Method" FontSize="13" FontWeight="SemiBold" Margin="0,0,0,8" />
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                    <RadioButton x:Name="UseRecoveryKeyRadio"
+                                 Content="Recovery Key"
+                                 GroupName="Method"
+                                 IsChecked="True"
+                                 FontSize="13"
+                                 Margin="0,0,16,0"
+                                 Checked="Method_Changed" />
+                    <RadioButton x:Name="UseQuestionsRadio"
+                                 Content="Security Questions"
+                                 GroupName="Method"
+                                 FontSize="13"
+                                 Checked="Method_Changed" />
+                </StackPanel>
+                </StackPanel>
+
+                <!-- Recovery Key Panel -->
+                <StackPanel x:Name="RecoveryKeyPanel">
+                    <TextBlock Text="Recovery Key" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,4" />
+                    <TextBox x:Name="RecoveryKeyInput"
+                             Style="{StaticResource FormTextBox}"
+                             FontFamily="Consolas"
+                             Tag="SVLT-XXXXXXXXXXXXXXXX-XXXXXXXXXXXXXXXX-..."
+                             Margin="0,0,0,4" />
+                    <TextBlock Text="Format: SVLT-XXXXXXXXXXXXXXXX-XXXXXXXXXXXXXXXX-XXXXXXXXXXXXXXXX-XXXXXXXXXXXXXXXX"
+                               FontSize="11" Foreground="#94A3B8" Margin="0,0,0,12" />
+                </StackPanel>
+
+                <!-- Security Questions Panel -->
+                <StackPanel x:Name="QuestionsPanel" Visibility="Collapsed">
+                    <TextBlock x:Name="Q1Label" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,4"
+                               TextWrapping="Wrap" />
+                    <TextBox x:Name="Ans1Box" Style="{StaticResource FormTextBox}" Margin="0,0,0,12" />
+
+                    <TextBlock x:Name="Q2Label" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,4"
+                               TextWrapping="Wrap" />
+                    <TextBox x:Name="Ans2Box" Style="{StaticResource FormTextBox}" Margin="0,0,0,12" />
+
+                    <TextBlock x:Name="Q3Label" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,4"
+                               TextWrapping="Wrap" />
+                    <TextBox x:Name="Ans3Box" Style="{StaticResource FormTextBox}" Margin="0,0,0,12" />
+                </StackPanel>
+
+                <!-- Divider -->
+                <Border BorderBrush="#E2E8F0" BorderThickness="0,1,0,0" Margin="0,4,0,16" />
+
+                <!-- New Master Password -->
+                <TextBlock Text="New Master Password" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,4" />
+                <PasswordBox x:Name="NewPasswordBox" Style="{StaticResource FormPasswordBox}"
+                             MaxLength="128" Margin="0,0,0,12"
+                             PasswordChanged="NewPassword_Changed" />
+
+                <TextBlock Text="Confirm New Password" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,4" />
+                <PasswordBox x:Name="ConfirmPasswordBox" Style="{StaticResource FormPasswordBox}"
+                             MaxLength="128" Margin="0,0,0,4" />
+
+                <TextBlock Text="Min 12 chars, uppercase, lowercase, digit, symbol"
+                           FontSize="11" Foreground="#94A3B8" Margin="0,0,0,12" />
+
+                <!-- Error / Busy -->
+                <Border x:Name="ErrorBorder" Background="#FEF2F2" BorderBrush="#FECACA"
+                        BorderThickness="1" CornerRadius="4" Padding="12,8"
+                        Margin="0,0,0,8" Visibility="Collapsed">
+                    <TextBlock x:Name="ErrorText" Foreground="#DC2626" FontSize="12" TextWrapping="Wrap" />
+                </Border>
+
+                <TextBlock x:Name="BusyText" Text="Recovering vault, please wait..."
+                           Foreground="#64748B" FontSize="12" HorizontalAlignment="Center"
+                           Visibility="Collapsed" Margin="0,0,0,8" />
+
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Buttons -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+            <Button x:Name="CancelBtn" Content="Cancel" Style="{StaticResource SecondaryButton}"
+                    Padding="20,8" Margin="0,0,8,0" Click="Cancel_Click" />
+            <Button x:Name="RecoverBtn" Content="Recover Vault" Style="{StaticResource PrimaryButton}"
+                    Padding="20,8" Click="Recover_Click" />
+        </StackPanel>
+    </Grid>
+</Window>
