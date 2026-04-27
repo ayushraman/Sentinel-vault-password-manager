@@ -1,266 +1,171 @@
 # SentinelVault
 
-SentinelVault is an offline Windows password manager built with WPF and MVVM. It stores your vault locally in the application folder and encrypts the vault database with AES-256-GCM.
+Public User Guide (Release Version 1.0.0)
 
-## What it does
+SentinelVault is an offline password manager for Windows. This guide is for the released program only.
 
-- Create and unlock a local password vault
-- Store website, username, password, URL, notes, category, and favorite status
-- Search, filter, and sort entries
-- Copy usernames and passwords to the clipboard with automatic clearing
-- Generate strong passwords
-- Export encrypted backups, or plain TXT/CSV exports when needed
-- Lock automatically after inactivity
-- Change the master password
-- Set up recovery with an emergency recovery key and/or security questions
+## Release package
 
-## Requirements
+The release package includes:
 
-- Windows 10 or Windows 11
-- .NET 8 runtime if you run from source
-- No internet connection is required after installation
+- SentinelVault.exe
+- SHA256.txt
+- CONTENTS.txt
+- README.md
 
-If you use the published build, SentinelVault is self-contained and does not require the .NET runtime.
+## System requirements
 
-## Where the data lives
+- Windows 10 or Windows 11 (64-bit)
+- No internet connection required
+- No separate .NET installation required (self-contained release)
 
-SentinelVault stores its files next to the executable:
+## Quick start
 
-- `vault.dat` - encrypted vault database
-- `config.json` - application settings
-- `vault.recovery` - optional recovery data used for password recovery
+1. Open the release folder.
+2. Run SentinelVault.exe.
+3. On first run, create a master password.
+4. On later runs, unlock using your master password.
 
-Keep these files together when moving the app to another folder or device.
+## Files created by the app
 
-## First-time use
+SentinelVault stores its files in the same folder as SentinelVault.exe:
 
-When you launch SentinelVault for the first time, it checks whether a vault already exists.
+- vault.dat: encrypted vault database
+- config.json: app settings
+- vault.recovery: optional recovery data (if recovery is configured)
 
-### If no vault exists
+Keep these files with SentinelVault.exe if you move the app.
 
-1. The app opens the setup screen.
-2. Enter a strong master password.
-3. Confirm the password.
-4. Create the vault.
-
-The master password must meet the password policy shown in the setup screen.
-
-### If a vault already exists
-
-1. The app opens the unlock screen.
-2. Enter the master password.
-3. Click Unlock.
-
-If the password is correct, the vault opens.
-
-## Main navigation
-
-After unlocking, the app shows the vault screen.
-
-### Main areas
-
-- Left side: list of saved entries
-- Center/right side: entry details and editing area
-- Top menu: file actions, recovery setup, password generator, settings, and help
-
-## Daily tasks
+## Core usage
 
 ### Add a password entry
 
 1. Unlock the vault.
-2. Press Ctrl+N or choose File > New Password.
-3. Enter the title, username, password, URL, notes, and category.
-4. Save the entry.
+2. Press Ctrl+N or use File > New Password.
+3. Fill title, username, password, URL, notes, and category.
+4. Save.
 
-### Edit an entry
-
-1. Select an entry from the list.
-2. Open it for editing.
-3. Update the fields.
-4. Save changes.
-
-### Delete an entry
+### Edit or delete an entry
 
 1. Select an entry.
-2. Delete it from the entry controls.
-3. Confirm the prompt if shown.
-
-### Mark a favorite
-
-Use the favorite toggle on an entry to pin important accounts.
+2. Edit fields and save, or delete and confirm.
 
 ### Search and filter
 
-- Press Ctrl+F to focus the search box.
-- Type part of a title, username, URL, notes, or category.
-- Use the category filter to narrow the list further.
+- Press Ctrl+F to focus search.
+- Type title, username, URL, notes, or category terms.
 
-### Copy credentials
+### Favorites
 
-- Copy a username or password from an entry.
-- Copied text is cleared automatically after the configured timeout.
+Mark important entries as favorites for faster access.
 
-### Reveal or hide passwords
+### Password generator
 
-Use the password reveal toggle when you need to inspect a password on screen.
+Use File > Password Generator to create strong passwords.
 
-## Keyboard shortcuts
+## Locking and shortcuts
 
-- Ctrl+N - New Password
-- Ctrl+L - Lock Vault
-- Ctrl+F - Focus Search
+Shortcuts:
 
-## Password generator
+- Ctrl+N: New Password
+- Ctrl+L: Lock Vault
+- Ctrl+F: Focus Search
 
-You can open the password generator from File > Password Generator.
+Vault lock behavior:
 
-Use it when you want a strong random password instead of typing one manually.
+- Manual lock (Ctrl+L)
+- Auto-lock after inactivity
+- Optional lock on minimize
+- Lock on app close
 
-## Locking and auto-lock
-
-The vault can lock in several ways:
-
-- Manually with Ctrl+L or File > Lock Vault
-- Automatically after inactivity
-- Automatically when the app is minimized, if that setting is enabled
-- When the app closes
-
-When the vault locks, the in-memory decrypted data is cleared from the UI state.
-
-## Changing the master password
-
-1. Unlock the vault.
-2. Choose File > Change Master Password.
-3. Enter the current master password.
-4. Enter and confirm the new password.
-5. Save the change.
-
-After a master password change, any existing recovery configuration is invalidated and must be set up again.
-
-## Recovery setup
+## Recovery
 
 SentinelVault supports two recovery methods:
 
-- Emergency recovery key
-- Security questions
-
-You can enable one or both.
+- Recovery Key
+- Security Questions
 
 ### Set up recovery
 
 1. Unlock the vault.
-2. Choose File > Set Up Recovery.
-3. Enable the recovery key option, security questions, or both.
-4. If using the recovery key, generate the key and store it somewhere safe.
-5. If using security questions, choose three different questions and enter answers.
-6. Save the recovery settings.
+2. Go to File > Set Up Recovery.
+3. Enable Recovery Key and/or Security Questions.
+4. Save settings.
 
-### Important recovery notes
+### Recovery key notes
 
-- The recovery key is shown only once.
-- Write it down or store it offline.
-- Security question answers are case-insensitive and trimmed before matching.
-- If you change the master password, recovery data is removed and must be set up again.
+- The recovery key is shown once.
+- Store it safely offline.
+- If lost, it cannot be shown again.
 
 ### Recover access
 
-1. Open the app on the unlock screen.
+1. Open the unlock screen.
 2. Click Forgot Password.
-3. Choose the recovery key or security questions method.
-4. Enter the recovery information.
-5. Set a new master password.
-6. After recovery, use the new password to unlock the vault.
+3. Use Recovery Key or Security Questions.
+4. Set a new master password.
+5. Unlock with the new password.
 
-## Export and import
+## Master password change
 
-### Encrypted export
-
-Use the encrypted export option when you want to back up the vault securely. This keeps the export protected.
-
-### TXT and CSV export
-
-SentinelVault also supports plain text and CSV export.
+1. Unlock vault.
+2. Go to File > Change Master Password.
+3. Enter current and new password.
 
 Important:
 
-- TXT and CSV exports are not encrypted
-- Only use them when you truly need a human-readable export
-- Store them carefully and delete them when no longer needed
+- Changing master password invalidates previous recovery setup.
+- Reconfigure recovery after changing the master password.
 
-### Import
+## Export and import
 
-Use encrypted import to restore entries from a previous SentinelVault backup.
+### Encrypted export/import
 
-## Settings
+Use encrypted export for secure backups and encrypted import for restore.
 
-The settings screen lets you adjust app behavior such as:
+### TXT/CSV export
 
-- Auto-lock timeout
-- Clipboard clear timeout
-- Window size persistence
-- Password generator preferences
-- Master password lockout behavior
-- Other vault UI preferences
+TXT and CSV exports are plain text (not encrypted).
 
-Settings are stored in `config.json`.
+- Use only when necessary
+- Store securely
+- Delete when no longer needed
 
 ## Security notes
 
-SentinelVault is designed to stay local and offline.
-
 - Vault data is encrypted on disk
-- Master passwords are never stored in plain text
-- Clipboard contents are cleared automatically
-- Recovery data is stored separately in `vault.recovery`
-- TXT and CSV exports are intentionally unencrypted and should be treated as sensitive
+- App is offline-first and local-only
+- Clipboard copies are auto-cleared based on settings
+- Keep release files private and backed up
 
-## Running from source
+## Backup recommendation
 
-If you want to build the app yourself:
+For safe recovery from disk issues, keep periodic copies of:
 
-```powershell
-cd c:\Users\ayush\Downloads\GH\PSWDMGR
-dotnet build .\src\VaultGuard\SentinelVault.csproj
-```
+- vault.dat
+- config.json
+- vault.recovery (if used)
 
-To create a production build:
+## Checksum verification (optional)
 
-```powershell
-cd c:\Users\ayush\Downloads\GH\PSWDMGR
-dotnet publish .\src\VaultGuard\SentinelVault.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o .\publish\SentinelVault
-```
+Compare SentinelVault.exe checksum with SHA256.txt before sharing or deployment.
 
 ## Troubleshooting
 
-### I forgot my master password
+### Cannot unlock vault
 
-Use the recovery flow if you previously set up a recovery key or security questions.
+- Verify master password
+- Confirm you are opening the correct vault files
 
-### The vault will not unlock
+### Recovery failed
 
-- Make sure you are using the correct master password
-- Check whether you are opening the right `vault.dat` file
-- If you changed the master password recently, use the updated one
+- Confirm vault.recovery exists
+- Verify recovery key or answers exactly
 
-### Recovery does not work
+### Entries not visible
 
-- Confirm that `vault.recovery` exists
-- Make sure the recovery key was copied exactly
-- Check that the security answers match what was entered during setup
+- Check that vault.dat is in the same folder as SentinelVault.exe
 
-### My entries disappeared
+## Privacy
 
-- Confirm that you are using the same folder where `vault.dat` is stored
-- Make sure the app has permission to read and write files in the folder
-
-## File layout in the repo
-
-- `src/VaultGuard/` - application source
-- `publish/SentinelVault/` - production build output
-- `ARCHITECTURE.md` - internal architecture reference
-
-## Support
-
-If you are using this in a shared or portable folder, keep `vault.dat`, `config.json`, and `vault.recovery` together.
-
-If you move the executable, move those files with it.
+This public guide intentionally contains no personal machine paths or user-specific information.
